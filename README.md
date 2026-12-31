@@ -38,6 +38,26 @@ Supported flags:
 - `--windowed` starts in a resizable window.
 - `--manifest <PATH>` loads an expected file manifest.
 
+## OXOP-DV-HANDOFF
+
+The hand-off utility is a real Node.js CLI. It validates that both input paths point to regular files, calculates their SHA-256 digests, and emits a prepared hand-off result. It is intentionally dry-run only: it does not launch an emulator, write to the source files, or change the disc.
+
+Run it from the project directory:
+
+```powershell
+npm run handoff -- --game "E:\\GAME.ODV" --assets "E:\\ASSETS.PAK" --dry-run
+npm run handoff -- --game "E:\\GAME.ODV" --assets "E:\\ASSETS.PAK" --dry-run --json
+```
+
+To make the `OXOP-DV-HANDOFF` command available in the current Node.js global command path:
+
+```powershell
+npm link
+OXOP-DV-HANDOFF --game "E:\\GAME.ODV" --assets "E:\\ASSETS.PAK" --dry-run
+```
+
+Use `OXOP-DV-HANDOFF --help` for command usage.
+
 ## Manifest format
 
 ```json
@@ -61,7 +81,7 @@ The `expectedSize` and `sha256` fields are optional. The built-in manifest requi
 - PowerShell/CIM is used for optical drive discovery and Windows ISO mounting.
 - File hashing and tail reads stream in bounded chunks and report progress over IPC.
 - Text parsing is capped at 64 KiB; the UI preview is bounded.
-- The hand-off command is informational and dry-run only. No process is spawned.
+- OXOP-DV-HANDOFF is a standalone CLI that validates GAME.ODV and ASSETS.PAK and calculates SHA-256 digests in dry-run mode.
 - No analytics, telemetry upload, remote API, or external UI framework is used.
 
 ## Build
