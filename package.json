@@ -1,0 +1,40 @@
+{
+  "name": "oxop-dv-dashboard",
+  "version": "1.0.0",
+  "description": "OXOP-DV 2026 optical media inspection dashboard",
+  "main": "main.js",
+  "author": "OXOP",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "verify": "electron . --verify-only --exit-after-verify",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "dev.oxop.dv.dashboard",
+    "productName": "OXOP-DV Dashboard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "package.json",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
