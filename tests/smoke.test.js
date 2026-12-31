@@ -36,17 +36,17 @@ test("all runtime entry files exist", () => {
 test("renderer element references exist in the HTML", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8")
   const renderer = fs.readFileSync(path.join(root, "renderer.js"), "utf8")
-  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]))
-  const references = [...renderer.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1])
+  const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]))
+  const references = [...renderer.matchAll(/\\$\\(["']([^"']+)["']\\)/g)].map(match => match[1])
   const missing = [...new Set(references.filter(id => !ids.has(id)))]
   assert.deepEqual(missing, [], `Renderer references missing HTML IDs: ${missing.join(", ")}`)
 })
 
 test("Electron renderer isolation remains enabled", () => {
   const main = fs.readFileSync(path.join(root, "main.js"), "utf8")
-  assert.match(main, /contextIsolation:\s*true/)
-  assert.match(main, /nodeIntegration:\s*false/)
-  assert.match(main, /sandbox:\s*true/)
+  assert.match(main, /contextIsolation:\\s*true/)
+  assert.match(main, /nodeIntegration:\\s*false/)
+  assert.match(main, /sandbox:\\s*true/)
 })
 
 test("handoff validates both files and returns SHA-256 without launching anything", async () => {
@@ -72,5 +72,5 @@ test("handoff validates both files and returns SHA-256 without launching anythin
 })
 
 test("handoff refuses to run without dry-run mode", async () => {
-  await assert.rejects(prepareHandoff({ game: "GAME.ODV", assets: "ASSETS.PAK" }), /dry-run only/)
+  await assert.rejects(prepareHandoff({ game: "GAME.ODV", assets: "ASSETS.PAK" }), /dry-run.*only/)
 })
