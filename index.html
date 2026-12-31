@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>OXOP-DV Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">OD</span><div><strong>OXOP-DV</strong><small>DISC INSPECTOR · 2026</small></div></div>
+      <div class="top-controls">
+        <label class="source-label" for="sourceSelect">SOURCE</label>
+        <select id="sourceSelect" aria-label="Active source">
+          <option value="drive">Optical drive</option>
+          <option value="iso">Local ISO</option>
+        </select>
+        <span id="discBadge" class="status-badge neutral">NO DISC</span>
+        <span id="fullscreenState" class="fullscreen-state">FULLSCREEN</span>
+        <time id="clock">--:--:--</time>
+        <button id="quitButton" class="button danger compact">QUIT</button>
+      </div>
+    </header>
+    <section class="workspace">
+      <section class="card telemetry">
+        <div class="card-heading"><div><span class="eyebrow">HARDWARE</span><h2>Drive &amp; Media Telemetry</h2></div><span id="hardwareLive" class="live-dot">● LIVE</span></div>
+        <div class="drive-select-row"><select id="driveSelect" aria-label="Optical drive"></select><button id="rescanButton" class="button secondary">RESCAN</button></div>
+        <div class="metric-grid">
+          <div class="metric"><span>DEVICE</span><strong id="deviceName">Detecting…</strong></div>
+          <div class="metric"><span>MEDIA</span><strong id="mediaType">Unknown</strong></div>
+          <div class="metric"><span>VOLUME</span><strong id="volumeLabel">—</strong></div>
+          <div class="metric"><span>FILESYSTEM</span><strong id="filesystem">—</strong></div>
+          <div class="metric"><span>HARDWARE ID</span><strong id="hardwareId">—</strong></div>
+          <div class="metric"><span>READINESS</span><strong id="readiness">Waiting</strong></div>
+        </div>
+        <div class="capacity-head"><span>MEDIA CAPACITY</span><strong id="capacityText">—</strong></div>
+        <div class="capacity-track"><div id="capacityFill"></div></div>
+        <div class="telemetry-footer"><span id="isoPathLabel">No ISO selected</span><button id="ejectButton" class="button secondary">EJECT</button><button id="browseIsoButton" class="button secondary">BROWSE ISO</button></div>
+      </section>
+      <section class="card verification">
+        <div class="card-heading"><div><span class="eyebrow">BOOT GATE</span><h2>Verification Controls</h2></div><span id="verifyBadge" class="status-badge neutral">IDLE</span></div>
+        <div class="verify-actions"><button id="startButton" class="button primary">START VERIFY</button><button id="cancelButton" class="button secondary" disabled>CANCEL</button></div>
+        <div class="progress-label"><span id="progressPhase">Awaiting verification</span><strong id="progressPercent">0%</strong></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <div class="summary-grid"><div><strong id="okCount">0</strong><span>OK</span></div><div><strong id="warnCount">0</strong><span>WARN</span></div><div><strong id="failCount">0</strong><span>FAIL</span></div></div>
+        <div class="verify-bottom"><span id="etaText">ETA —</span><button id="exportButton" class="button secondary" disabled>EXPORT JSON</button></div>
+        <div class="handoff-row"><button id="handoffButton" class="button outline" disabled>PREPARE HAND-OFF</button><span>Dry-run only · no emulator launch</span></div>
+      </section>
+      <section class="card manifest">
+        <div class="card-heading"><div><span class="eyebrow">ROOT DIRECTORY</span><h2>File Manifest</h2></div><span id="manifestCount" class="subtle">0 entries</span></div>
+        <div class="table-wrap"><table><thead><tr><th>FILE</th><th>STATUS</th><th>ACTUAL SIZE</th><th>EXPECTED / Δ</th><th>SHA-256</th></tr></thead><tbody id="manifestBody"><tr><td colspan="5" class="empty">Select a source and run verification.</td></tr></tbody></table></div>
+      </section>
+      <section class="card inspector">
+        <div class="card-heading"><div><span class="eyebrow">TEXT INSPECTION</span><h2>Metadata &amp; StartSeq</h2></div><span class="subtle">64 KiB parse cap</span></div>
+        <div class="inspector-tabs"><button class="tab active" data-tab="metadata">.METADATA</button><button class="tab" data-tab="startseq">.STARTSEQ</button></div>
+        <div id="parsedFields" class="parsed-fields"><div class="empty">No parsed data yet.</div></div>
+        <pre id="rawPreview" class="raw-preview">Raw preview will appear after verification.</pre>
+      </section>
+      <section class="card tail">
+        <div class="card-heading"><div><span class="eyebrow">READ DIAGNOSTICS</span><h2>Tail-Read &amp; Sector Check</h2></div><span id="tailBadge" class="status-badge neutral">NOT RUN</span></div>
+        <div class="tail-metrics"><div><span>BYTES READ</span><strong id="tailBytes">0 B</strong></div><div><span>THROUGHPUT</span><strong id="tailSpeed">— MB/s</strong></div><div><span>OFFSET</span><strong id="tailOffset">—</strong></div></div>
+        <div class="progress-track tail-track"><div id="tailFill"></div></div>
+        <div class="tail-foot"><span id="tailElapsed">Elapsed —</span><span id="tailError">Last error: none</span></div>
+      </section>
+      <section class="card event-log">
+        <div class="card-heading"><div><span class="eyebrow">SYSTEM OUTPUT</span><h2>Live Event Log</h2></div><div class="log-tools"><select id="severityFilter" aria-label="Log severity filter"><option value="ALL">ALL</option><option>INFO</option><option>OK</option><option>WARN</option><option>FAIL</option></select><button id="copyLogButton" class="icon-button">COPY</button><button id="clearLogButton" class="icon-button">CLEAR</button></div></div>
+        <div id="logConsole" class="log-console" role="log" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer class="footer"><span>OXOP-DV / LOCAL INSPECTION SESSION</span><span id="footerSource">SOURCE: NONE</span><span>F11 FULLSCREEN · R RESCAN · V VERIFY · X CANCEL · E EJECT</span></footer>
+  </main>
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="card-heading"><div><span class="eyebrow">HAND-OFF GATE</span><h2 id="modalTitle">Prepare dry-run hand-off</h2></div><button id="closeModalButton" class="icon-button">CLOSE</button></div>
+      <p id="modalMessage">Review resolved paths and command.</p>
+      <label class="override-line"><input id="overrideWarnings" type="checkbox"> I acknowledge the reported warnings and want to prepare a dry-run anyway.</label>
+      <div class="command-block"><span>COMMAND</span><code id="handoffCommand"></code></div>
+      <div class="command-block"><span>GAME.ODV</span><code id="gamePath"></code></div>
+      <div class="command-block"><span>ASSETS.PAK</span><code id="assetsPath"></code></div>
+      <div class="modal-actions"><button id="confirmHandoffButton" class="button primary">CONFIRM DRY-RUN</button><button id="cancelModalButton" class="button secondary">CANCEL</button></div>
+    </section>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
