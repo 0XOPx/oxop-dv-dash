@@ -4,6 +4,7 @@ const fsp = require("node:fs/promises")
 const path = require("node:path")
 const crypto = require("node:crypto")
 const { spawn } = require("node:child_process")
+const { prepareHandoff: runHandoff } = require("./handoff")
 
 let win
 let activeJob
@@ -344,11 +345,13 @@ async function prepareHandoff(payload) {
   if (blockers.length) throw new Error(`Required files failed verification: ${blockers.map(item => item.name).join(", ")}`)
   if (report.overall !== "OK" && !payload.overrideWarnings) throw new Error("Warnings require explicit override confirmation")
   const base = source?.type === "iso" ? source.isoPath : normalizeDrive(source?.driveLetter) + "\\"
+  if (!base || base.toLowerCase() === "null:\\") throw new Error("The verified source path is unavailable")
   const gamePath = path.join(base, "GAME.ODV")
   const assetsPath = path.join(base, "ASSETS.PAK")
+  const execution = await runHandoff({ game: gamePath, assets: assetsPath, dryRun: true })
   const command = `OXOP-DV-HANDOFF --game "${gamePath}" --assets "${assetsPath}" --dry-run`
-  const result = { command, gamePath, assetsPath, dryRun: true, generatedAt: new Date().toISOString(), verification: report.overall }
-  log("Dry-run hand-off prepared", "OK", result)
+  const result = { command, gamePath, assetsPath, dryRun: true, generatedAt: new Date().toISOString(), verification: report.overall, execution }
+  log("Dry-run hand-off validated", "OK", result)
   return result
 }
 
