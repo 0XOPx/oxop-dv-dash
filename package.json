@@ -1,14 +1,18 @@
 {
   "name": "oxop-dv-dashboard",
   "version": "1.0.0",
-  "description": "OXOP-DV 2026 optical media inspection dashboard",
+  "description": "OXOP-DV 2026 optical media inspection dashboard and hand-off CLI",
   "main": "main.js",
+  "bin": {
+    "OXOP-DV-HANDOFF": "handoff.js"
+  },
   "author": "OXOP",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "start": "electron .",
     "verify": "electron . --verify-only --exit-after-verify",
+    "handoff": "node handoff.js",
     "test": "node --test",
     "pack": "electron-builder --dir",
     "dist": "electron-builder"
@@ -29,6 +33,7 @@
       "index.html",
       "styles.css",
       "renderer.js",
+      "handoff.js",
       "package.json",
       "README.md"
     ],
